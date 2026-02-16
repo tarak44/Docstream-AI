@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/document-intelligence-api-v2-response.schema.json",
+  "title": "Document Intelligence API v2 Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document",
+    "amounts",
+    "payment",
+    "line_items",
+    "extraction_meta",
+    "validation",
+    "processing_ms"
+  ],
+  "properties": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_type",
+        "vendor_name",
+        "invoice_number",
+        "issue_date",
+        "currency"
+      ],
+      "properties": {
+        "document_type": {
+          "type": "string",
+          "enum": [
+            "invoice",
+            "credit_note",
+            "debit_note"
+          ]
+        },
+        "vendor_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "invoice_number": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issue_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "currency": {
+          "$ref": "#/$defs/iso4217CurrencyCode"
+        }
+      }
+    },
+    "amounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subtotal",
+        "tax",
+        "grand_total"
+      ],
+      "properties": {
+        "subtotal": {
+          "$ref": "#/$defs/monetaryAmount"
+        },
+        "tax": {
+          "$ref": "#/$defs/monetaryAmount"
+        },
+        "grand_total": {
+          "$ref": "#/$defs/monetaryAmount"
+        },
+        "discount": {
+          "$ref": "#/$defs/monetaryAmount"
+        },
+        "shipping": {
+          "$ref": "#/$defs/monetaryAmount"
+        }
+      }
+    },
+    "payment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount_paid",
+        "amount_due",
+        "payment_state"
+      ],
+      "properties": {
+        "amount_paid": {
+          "$ref": "#/$defs/monetaryAmount"
+        },
+        "amount_due": {
+          "$ref": "#/$defs/monetaryAmount"
+        },
+        "payment_state": {
+          "type": "string",
+          "enum": [
+            "unpaid",
+            "partially_paid",
+            "paid",
+            "overpaid"
+          ]
+        }
+      }
+    },
+    "line_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "description",
+          "quantity",
+          "unit_price",
+          "amount"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unit_price": {
+            "$ref": "#/$defs/monetaryAmount"
+          },
+          "amount": {
+            "$ref": "#/$defs/monetaryAmount"
+          },
+          "tax_amount": {
+            "$ref": "#/$defs/monetaryAmount"
+          }
+        }
+      }
+    },
+    "extraction_meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "extraction_confidence"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "regex",
+            "llm",
+            "hybrid"
+          ]
+        },
+        "extraction_confidence": {
+          "$ref": "#/$defs/confidenceScore"
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "is_valid",
+        "errors",
+        "warnings",
+        "diagnostics",
+        "validation_score"
+      ],
+      "properties": {
+        "is_valid": {
+          "type": "boolean"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "diagnostics": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "validation_score": {
+          "$ref": "#/$defs/confidenceScore"
+        }
+      }
+    },
+    "processing_ms": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "$defs": {
+    "iso4217CurrencyCode": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "minLength": 3,
+      "maxLength": 3
+    },
+    "confidenceScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "monetaryAmount": {
+      "type": "number"
+    }
+  }
+}

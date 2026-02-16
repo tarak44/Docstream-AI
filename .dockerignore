@@ -1,0 +1,17 @@
+.git
+.github
+.gitignore
+.pytest_cache
+__pycache__
+*.py[cod]
+*.pyo
+*.pyd
+.venv
+venv
+env
+.env
+.env.*
+tests
+data/labeled
+data/interim
+*.md

@@ -1,0 +1,21 @@
+# Production Readiness TODO
+
+- [x] Unauthenticated public processing endpoints
+- [x] CWD-dependent config loading at app import/startup
+- [x] Path-dependent failing tests from repository root
+- [x] Missing `.gitignore` / `.dockerignore` hygiene files
+- [x] Align dependency manifests and split runtime vs dev dependencies
+- [x] Add API integration tests (`/health`, `/process`, `/process/v2`, `/schemas/response-v2`)
+- [x] Fix `ReviewRouter` priority mapping to validator error taxonomy
+- [x] Replace `datetime.utcnow` with timezone-aware UTC
+- [x] Remove mojibake symbols and standardize UTF-8 currency symbols
+- [x] Enforce dataset export flags from config
+- [x] Add CI workflow for lint/test/build
+- [x] Ignore `.env` files in `.gitignore`
+- [x] Pin `openai` to a bounded version range
+- [x] Add explicit CORS policy in API app
+- [x] Add rate limiting for `/process` and `/process/v2`
+- [x] Add centralized API exception handlers with consistent error envelopes
+- [x] Harden Docker image (non-root user, healthcheck, narrower copy context)
+- [x] Add tests for empty `ocr_text` and v2 auth parity
+- [x] Replace CLI `print` with logger in pipeline entrypoint

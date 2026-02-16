@@ -1,0 +1,40 @@
+﻿app:
+  name: DocStream AI Pipeline
+  environment: ${DOCSTREAM_ENV:dev}
+  log_level: ${DOCSTREAM_LOG_LEVEL:INFO}
+
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  labeled_dir: data/labeled
+
+processing:
+  batch_size: 32
+  max_workers: 4
+  default_currency: USD
+
+extraction:
+  llm:
+    provider: groq
+    model: llama-3.1-8b-instant
+    temperature: 0.0
+    timeout_seconds: 30
+    enabled: true
+
+validation:
+  total_tolerance: 0.05
+  required_fields:
+    - vendor_name
+    - invoice_number
+    - date
+    - subtotal
+    - total
+    - currency
+
+dataset:
+  version_prefix: v
+  export_json: true
+  export_csv: true
+
+monitoring:
+  metrics_window_size: 1000
